@@ -1,0 +1,250 @@
+/* Reset y fuentes permanecen igual */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: white;
+    font-family: 'Deys', sans-serif;
+    /* Quitamos el background y el display flex de aquí */
+}
+
+/* --- HEADER --- */
+.header {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    gap: 20px;
+    
+    /* Gradiente con transparencia (85%) */
+    background: linear-gradient(
+        to bottom, 
+        rgba(62, 135, 167, 0.85), 
+        rgba(55, 101, 117, 0.85), 
+        rgba(22, 131, 177, 0.85)
+    );
+
+    /* El toque maestro: Efecto desenfoque */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+@font-face {
+    font-family: 'Deys';
+    src: url('Fonts/Days.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.header h1 {
+    font-family: 'Deys', sans-serif; /* <--- AQUÍ ESTÁ DE VUELTA */
+    font-size: clamp(1.2rem, 5vw, 2.2rem); 
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Un pequeño toque para que resalte más */
+}
+
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    
+}
+
+.logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: clamp(80px, 12vw, 150px);
+    
+    object-fit: contain; /* Mantiene proporción y contenido completo */
+    border-radius: 0; /* Sin recorte circular */
+    border: none; /* Sin borde */
+}
+
+
+.menu {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap; /* Los botones se acomodan en varias filas si es necesario */
+    font-family: 'Deys', sans-serif;
+    
+}
+
+.menu button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #2e7fb1, #3b83c1);
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: 'Deys', sans-serif;
+}
+
+/* --- LOGIN --- */
+.login {
+    /* 1. Imagen de fondo y altura */
+    background: linear-gradient(135deg, rgba(13, 29, 36, 0.8), rgba(44, 83, 100, 0.8)), 
+                url('Img/sala\ de\ clases00001.jpeg');
+    background-size: cover;
+    background-position: center;
+    
+    min-height: 100vh; /* Ocupa toda la pantalla */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el formulario verticalmente */
+    align-items: center;     /* Centra el formulario horizontalmente */
+    
+    padding-top: 80px; /* Espacio para el header fixed */
+    text-align: center;
+    animation: sutilZoom 30s infinite alternate ease-in-out;
+}
+
+/* El recuadro blanco/transparente del login */
+.login-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.login h2 {
+    margin-bottom: 20px;
+}
+
+.login input, .login button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    font-family: sans-serif; /* O la que prefieras para lectura */
+}
+
+.login button {
+    background: #2e7fb1;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login button:hover {
+    background: #3b83c1;
+}
+
+/* --- SECCIONES --- */
+
+
+
+.seccion-full {
+    display: flex;
+    align-items: top;    /* Centra el texto verticalmente */
+    justify-content: center; /* Centra el texto horizontalmente */
+    min-height: 100vh;       /* Altura: 80% de la pantalla (puedes usar 100vh) */
+    width: 100%;            /* Ancho total de izquierda a derecha */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    color: white;           /* Cambia el color de la letra a blanco */
+    text-align: center;
+}
+
+/* Capa oscura para que el texto resalte (Overlay) */
+.seccion-full::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(64, 64, 64, 0.4); /* Ajusta el 0.4 para más o menos oscuridad */
+    z-index: 1;
+}
+
+/* Asegurar que el texto esté por encima de la capa oscura */
+.contenedor-texto {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.contenedor-texto h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Asignación de imágenes específicas por ID */
+#quienes {
+    background-image: url('Img/left.jpeg');
+}
+
+#proyecto {
+    background-image: url('Img/right.jpeg');
+    background-position: right center;
+}
+
+#contacto {
+    background-image: url('Img/bottom.jpeg');
+   background-position: center bottom;
+}
+
+
+
+
+
+
+.seccion {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto; /* Centra el contenido en pantallas grandes */
+}
+
+/* --- MEDIA QUERIES --- */
+
+/* Celulares pequeños */
+@media (max-width: 480px) {
+    .header {
+        flex-direction: column; /* Todo uno debajo de otro */
+        text-align: center;
+    }
+    
+    .header-left {
+        flex-direction: column;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+}
+
+/* Tablets y pantallas medianas */
+@media (max-width: 768px) {
+    .seccion h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@keyframes sutilZoom {
+    0% {
+        background-size: 100%;
+    }
+    100% {
+        background-size: 115%;
+    }
+}
