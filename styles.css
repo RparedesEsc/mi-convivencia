@@ -39,6 +39,10 @@ body {
     /* El toque maestro: Efecto desenfoque */
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
 
 @font-face {
@@ -95,23 +99,36 @@ body {
 }
 
 /* --- LOGIN --- */
+/* --- LOGIN CON EFECTO CINEMATOGRÁFICO --- */
+/* --- LOGIN CON EFECTO CINEMATOGRÁFICO --- */
 .login {
-    /* 1. Imagen de fondo y altura */
-    background: linear-gradient(135deg, rgba(13, 29, 36, 0.8), rgba(44, 83, 100, 0.8)), 
-                url('Img/sala\ de\ clases00001.jpeg');
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 80px;
+    background-color: #0d1d24;
+}
+
+.bg-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.bg {
+    position: absolute;
+    inset: 0;
     background-size: cover;
     background-position: center;
-    
-    min-height: 100vh; /* Ocupa toda la pantalla */
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* Centra el formulario verticalmente */
-    align-items: center;     /* Centra el formulario horizontalmente */
-    
-    padding-top: 80px; /* Espacio para el header fixed */
-    text-align: center;
-    animation: sutilZoom 30s infinite alternate ease-in-out;
+    opacity: 0;
+    transform: scale(1.1); 
+    /* Aplicamos la animación (ahora durará lo mismo que el fade) */
+    animation: fadeAndZoom 30s infinite;
 }
+
 
 /* El recuadro blanco/transparente del login */
 .login-box {
@@ -122,6 +139,8 @@ body {
     max-width: 400px;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 2;
 }
 
 .login h2 {
@@ -135,6 +154,8 @@ body {
     border-radius: 10px;
     border: none;
     font-family: sans-serif; /* O la que prefieras para lectura */
+    position: relative;
+    z-index: 1;
 }
 
 .login button {
@@ -191,16 +212,16 @@ body {
 
 /* Asignación de imágenes específicas por ID */
 #quienes {
-    background-image: url('Img/left.jpeg');
+    background-image: url('img/left.jpeg');
 }
 
 #proyecto {
-    background-image: url('Img/right.jpeg');
+    background-image: url('img/right.jpeg');
     background-position: right center;
 }
 
 #contacto {
-    background-image: url('Img/bottom.jpeg');
+    background-image: url('img/bottom.jpeg');
    background-position: center bottom;
 }
 
@@ -240,11 +261,32 @@ body {
     }
 }
 
-@keyframes sutilZoom {
+.bg1 { background-image: url('img/sala_de_clases00001.jpeg'); animation-delay: 0s; }
+.bg2 { background-image: url('img/sala_de_clases00002.jpeg'); animation-delay: 6s; }
+.bg3 { background-image: url('img/sala_de_clases00003.jpeg'); animation-delay: 12s; }
+.bg4 { background-image: url('img/sala_de_clases00004.jpeg'); animation-delay: 18s; }
+.bg5 { background-image: url('img/sala_de_clases00005.jpeg'); animation-delay: 24s; }
+
+/* ANIMACIÓN PERFECTA */
+@keyframes fadeAndZoom {
     0% {
-        background-size: 100%;
+        opacity: 0;
+        transform: scale(1); /* Empieza tamaño normal */
+    }
+    6.66% {
+        opacity: 0.6; /* Tu opacidad deseada (menos de 1 para que sea opaca) */
+    }
+    20% {
+        opacity: 0.6;
+    }
+    26.66% {
+        opacity: 0;
+        transform: scale(1.2); /* Termina un 20% más grande */
     }
     100% {
-        background-size: 115%;
+        opacity: 0;
     }
 }
+
+
+
